@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Envelope Message</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f7f7f7;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .envelope-container {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      background: #c62828;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+      transition: transform 0.5s;
+    }
+
+    .message-box {
+      display: none;
+      flex-direction: column;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      width: 400px;
+      max-width: 90%;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      text-align: center;
+      color: #333;
+    }
+
+    .exit-button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #c62828;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .thanks-message {
+      display: none;
+      text-align: center;
+      color: #c62828;
+      font-size: 24px;
+      font-weight: bold;
+      animation: pop 0.5s ease-in-out;
+    }
+
+    .heart {
+      font-size: 40px;
+      margin-top: 10px;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="envelope-container" id="envelope">
+    📩 Click to Open
+  </div>
+
+  <div class="message-box" id="messageBox">
+    <p>
+      Hi nics, My nickname's jay and My name is james joshua. I am currently studying at STI pero PLS GIRL lets get to know each other. You know, you're fun to be with. I'll just make this simple lang na sasabihin ko... <br><br>
+      I wanna know you. Let's have fun. That's all.
+    </p>
+    <button class="exit-button" onclick="showThanks()">Exit</button>
+  </div>
+
+  <div class="thanks-message" id="thanks">
+    💖 THANKS 💋<br>
+    <div class="heart">❤️💋💌</div>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const messageBox = document.getElementById('messageBox');
+    const thanksMessage = document.getElementById('thanks');
+
+    envelope.addEventListener('click', () => {
+      envelope.style.display = 'none';
+      messageBox.style.display = 'flex';
+    });
+
+    function showThanks() {
+      messageBox.style.display = 'none';
+      thanksMessage.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
